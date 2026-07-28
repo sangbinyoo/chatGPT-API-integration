@@ -1,0 +1,29 @@
+<div class="main-container">
+    <div class="title">Open AI 연동 테스트 프로젝트 페이지</div>
+    <div class="log">
+        <div class="log-content">
+
+            @for ( item of responses(); track item.id) {
+                <div class="question">
+                    <div class="question-content">
+                        {{item.question}}
+                    </div>
+                </div>
+                <div class="answer">
+                    <div class="answer-content">
+                        {{item.response.received }}
+                    </div>
+                </div>
+            } @empty {
+                <div >
+                    아직 질문이 없습니다.
+                </div>
+            }
+        </div>
+    </div>
+    <div class="question-field">
+        <nz-spin [nzSpinning]="isLoading()">
+            <input #questionInput [disabled]="isLoading()" class="question-box" nz-input type="text" placeholder="질문해주세요" (keyup.enter)="onEnter($event)"/>
+        </nz-spin>
+    </div>
+</div>
